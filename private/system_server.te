@@ -1,8 +1,8 @@
 # Stage the Play Integrity props that bionic serves to DroidGuard
 set_prop(system_server, pif_prop)
 
-# Read the switch that turns the GMS fingerprint spoof off
-get_prop(system_server, pih_disable_prop)
-
 # Let system server set vbmeta prop
 set_prop(system_server, bootloader_prop)
+
+# TrickyStore certificate post-processor (registered by system_server, used by keystore)
+add_service(system_server, trickystore_cert_processor_service);

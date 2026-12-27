@@ -1,15 +1,18 @@
 # Custom version
-net.pixelos.version                    u:object_r:custom_version_prop:s0
-ro.custom.build.date                   u:object_r:custom_version_prop:s0
-ro.custom.device                       u:object_r:custom_version_prop:s0
-ro.custom.fingerprint                  u:object_r:custom_version_prop:s0
 ro.custom.version                      u:object_r:custom_version_prop:s0
 
 # SurfaceFlinger
 ro.surface_flinger.blur_disabled_by_default u:object_r:surfaceflinger_prop:s0 exact bool
 
-# Play Integrity staging props and the DroidGuard overrides built from them
+# Play Integrity staging props read by bionic in DroidGuard
 persist.sys.pif.                       u:object_r:pif_prop:s0
-ro.appcompat_override.                 u:object_r:pif_prop:s0
-sys.pif.overrides                      u:object_r:pif_prop:s0 exact
-persist.sys.pihooks.disable.           u:object_r:pih_disable_prop:s0
+
+# PairIP license block
+persist.sys.pairip.activity.block      u:object_r:system_prop:s0 exact bool
+
+# Legacy public build fingerprint queried by qtidataservices and device apps.
+ro.product.fingerprint                 u:object_r:build_prop:s0 exact string
+
+# Spoofing defaults (device tree overridable)
+ro.custom.spoof.pif                    u:object_r:exported_config_prop:s0 exact bool
+ro.custom.spoof.trickystore            u:object_r:exported_config_prop:s0 exact bool
